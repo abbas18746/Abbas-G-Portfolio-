@@ -85,11 +85,6 @@ export default function Experience() {
                     <div>
                       <CardTitle className="text-xl flex items-center gap-2">
                         {proj.title}
-                        {proj.link && (
-                          <a href={proj.link} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                            <ExternalLink className="h-4 w-4" />
-                          </a>
-                        )}
                       </CardTitle>
                       <CardDescription className="flex items-center gap-2">
                         Tech Stack: {proj.tech}
@@ -103,6 +98,18 @@ export default function Experience() {
                       <li key={i}>{desc}</li>
                     ))}
                   </ul>
+                  {proj.link && (
+                    <div className="mt-4">
+                      <a 
+                        href={proj.link} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="inline-flex items-center text-sm font-medium text-primary hover:underline"
+                      >
+                        View Project <ExternalLink className="ml-1 h-3 w-3" />
+                      </a>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </motion.div>
