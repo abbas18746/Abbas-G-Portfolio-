@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Building2, GraduationCap, Briefcase, ArrowRight } from "lucide-react";
+import { Calendar, Building2, GraduationCap, Briefcase, ArrowRight, ExternalLink } from "lucide-react";
 import { usePortfolio } from "@/hooks/use-portfolio";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -81,10 +81,21 @@ export default function Experience() {
             <motion.div key={proj.id} variants={item} className="mb-6">
               <Card className="border-none shadow-sm bg-secondary/30 hover:bg-secondary/50 transition-colors">
                 <CardHeader>
-                  <CardTitle className="text-xl">{proj.title}</CardTitle>
-                  <CardDescription className="flex items-center gap-2">
-                    Tech Stack: {proj.tech}
-                  </CardDescription>
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <CardTitle className="text-xl flex items-center gap-2">
+                        {proj.title}
+                        {proj.link && (
+                          <a href={proj.link} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                            <ExternalLink className="h-4 w-4" />
+                          </a>
+                        )}
+                      </CardTitle>
+                      <CardDescription className="flex items-center gap-2">
+                        Tech Stack: {proj.tech}
+                      </CardDescription>
+                    </div>
+                  </div>
                 </CardHeader>
                 <CardContent>
                   <ul className="list-disc list-outside ml-5 space-y-2 text-muted-foreground">

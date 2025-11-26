@@ -20,6 +20,7 @@ export interface ProjectItem {
   title: string;
   tech: string;
   description: string[];
+  link?: string;
 }
 
 export interface EducationItem {
@@ -88,7 +89,8 @@ const defaultData: PortfolioData = {
         "Processed and cleaned a 45,000-row dataset using Power Query to prepare it for analysis.",
         "Used MySQL for initial data validation and structural exploration.",
         "Developed a Power BI dashboard with custom DAX calculations to track pricing trends and inventory variety."
-      ]
+      ],
+      link: "https://example.com/dashboard"
     }
   ],
   education: [

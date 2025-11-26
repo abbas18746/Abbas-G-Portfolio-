@@ -380,17 +380,18 @@ function AddExperienceDialog({ onAdd }: { onAdd: (item: ExperienceItem) => void 
 
 function AddProjectDialog({ onAdd }: { onAdd: (item: ProjectItem) => void }) {
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ title: "", tech: "", desc: "" });
+  const [form, setForm] = useState({ title: "", tech: "", desc: "", link: "" });
 
   const handleSubmit = () => {
     onAdd({
       id: Date.now().toString(),
       title: form.title,
       tech: form.tech,
-      description: form.desc.split('\n').filter(Boolean)
+      description: form.desc.split('\n').filter(Boolean),
+      link: form.link
     });
     setOpen(false);
-    setForm({ title: "", tech: "", desc: "" });
+    setForm({ title: "", tech: "", desc: "", link: "" });
   };
 
   return (
@@ -410,6 +411,10 @@ function AddProjectDialog({ onAdd }: { onAdd: (item: ProjectItem) => void }) {
           <div className="grid gap-2">
             <Label>Tech Stack</Label>
             <Input value={form.tech} onChange={e => setForm({...form, tech: e.target.value})} placeholder="e.g. React, Node.js" />
+          </div>
+          <div className="grid gap-2">
+            <Label>Project Link (Optional)</Label>
+            <Input value={form.link} onChange={e => setForm({...form, link: e.target.value})} placeholder="https://..." />
           </div>
           <div className="grid gap-2">
             <Label>Description (One point per line)</Label>
