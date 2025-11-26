@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,23 +6,45 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
-import { User, Briefcase, Wrench, Save } from "lucide-react";
+import { User, Briefcase, Wrench, Save, RefreshCcw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { usePortfolio } from "@/hooks/use-portfolio";
 
 export default function Settings() {
   const { toast } = useToast();
+  const { data, updateProfile, resetToDefaults } = usePortfolio();
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSave = () => {
+  // Local state for profile form
+  const [profileForm, setProfileForm] = useState(data.profile);
+
+  // Update local state when data changes (e.g., on reset)
+  useEffect(() => {
+    setProfileForm(data.profile);
+  }, [data.profile]);
+
+  const handleSaveProfile = () => {
     setIsLoading(true);
-    // Simulate API call
+    
+    // Simulate loading delay for UX
     setTimeout(() => {
+      updateProfile(profileForm);
       setIsLoading(false);
       toast({
-        title: "Changes Saved",
-        description: "Your portfolio has been updated successfully.",
+        title: "Profile Updated",
+        description: "Your portfolio profile has been updated successfully.",
       });
-    }, 1000);
+    }, 600);
+  };
+
+  const handleReset = () => {
+    if (confirm("Are you sure you want to reset all data to defaults? This cannot be undone.")) {
+      resetToDefaults();
+      toast({
+        title: "Reset Complete",
+        description: "Portfolio data reset to default values.",
+      });
+    }
   };
 
   return (
@@ -30,10 +52,15 @@ export default function Settings() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-8"
+        className="mb-8 flex justify-between items-end"
       >
-        <h1 className="text-4xl font-display font-bold mb-4">Settings</h1>
-        <p className="text-muted-foreground text-lg">Manage your portfolio content and preferences.</p>
+        <div>
+          <h1 className="text-4xl font-display font-bold mb-4">Settings</h1>
+          <p className="text-muted-foreground text-lg">Manage your portfolio content and preferences.</p>
+        </div>
+        <Button variant="outline" onClick={handleReset} className="text-destructive border-destructive/20 hover:bg-destructive/10">
+          <RefreshCcw className="mr-2 h-4 w-4" /> Reset All Data
+        </Button>
       </motion.div>
 
       <Tabs defaultValue="profile" className="w-full">
@@ -65,25 +92,24 @@ export default function Settings() {
               <CardContent className="space-y-6">
                 <div className="grid gap-2">
                   <Label htmlFor="name">Full Name</Label>
-                  <Input id="name" defaultValue="Abbas Ghadiyali" />
+                  <Input 
+                    id="name" 
+                    value={profileForm.name}
+                    onChange={(e) => setProfileForm({...profileForm, name: e.target.value})}
+                  />
                 </div>
                 
                 <div className="grid gap-2">
-                  <Label htmlFor="tagline">Tagline</Label>
-                  <Textarea 
-                    id="tagline" 
-                    defaultValue="Business Administration Student exploring the intersection of Finance and Data Analytics." 
-                    className="min-h-[100px]"
+                  <Label htmlFor="location">Location</Label>
+                  <Input 
+                    id="location" 
+                    value={profileForm.location}
+                    onChange={(e) => setProfileForm({...profileForm, location: e.target.value})}
                   />
                 </div>
 
-                <div className="grid gap-2">
-                  <Label htmlFor="location">Location</Label>
-                  <Input id="location" defaultValue="Pune, India" />
-                </div>
-
                 <div className="flex justify-end">
-                  <Button onClick={handleSave} disabled={isLoading}>
+                  <Button onClick={handleSaveProfile} disabled={isLoading}>
                     {isLoading ? "Saving..." : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
                   </Button>
                 </div>
@@ -101,8 +127,8 @@ export default function Settings() {
               </CardHeader>
               <CardContent>
                 <div className="text-center py-12 border-2 border-dashed border-border rounded-lg text-muted-foreground">
-                  <p>Experience editor interface would go here.</p>
-                  <Button variant="outline" className="mt-4">Add New Experience</Button>
+                  <p>Experience editor interface coming soon.</p>
+                  <p className="text-sm mt-2">Currently managing: {data.experience.length} roles, {data.projects.length} projects</p>
                 </div>
               </CardContent>
             </Card>
@@ -118,8 +144,8 @@ export default function Settings() {
               </CardHeader>
               <CardContent>
                  <div className="text-center py-12 border-2 border-dashed border-border rounded-lg text-muted-foreground">
-                  <p>Skills editor interface would go here.</p>
-                  <Button variant="outline" className="mt-4">Add New Skill</Button>
+                  <p>Skills editor interface coming soon.</p>
+                  <p className="text-sm mt-2">Currently managing: {data.skills.length} skill categories</p>
                 </div>
               </CardContent>
             </Card>

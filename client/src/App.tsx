@@ -25,11 +25,15 @@ function Router() {
   );
 }
 
+import { PortfolioProvider } from "@/hooks/use-portfolio";
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Toaster />
-      <Router />
+      <PortfolioProvider>
+        <Toaster />
+        <Router />
+      </PortfolioProvider>
     </QueryClientProvider>
   );
 }

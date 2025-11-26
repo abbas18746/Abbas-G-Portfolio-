@@ -1,29 +1,9 @@
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { usePortfolio } from "@/hooks/use-portfolio";
 
 export default function Skills() {
-  const skillCategories = [
-    {
-      title: "Technical Skills",
-      skills: ["MySQL", "Excel", "Tableau", "Power BI", "Power Query"]
-    },
-    {
-      title: "Accounting",
-      skills: ["Tally ERP", "Financial Reporting", "GST Filing", "Bank Reconciliation"]
-    },
-    {
-      title: "AI Tools",
-      skills: ["ChatGPT", "Claude", "Google Gemini"]
-    },
-    {
-      title: "Business Analysis",
-      skills: ["Requirements Gathering", "Stakeholder Management", "Data Analysis"]
-    },
-    {
-      title: "Soft Skills",
-      skills: ["Communication", "Problem Solving", "Leadership", "Team Collaboration"]
-    }
-  ];
+  const { data } = usePortfolio();
 
   const container = {
     hidden: { opacity: 0 },
@@ -57,7 +37,7 @@ export default function Skills() {
         animate="show"
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
       >
-        {skillCategories.map((category, idx) => (
+        {data.skills.map((category, idx) => (
           <motion.div key={idx} variants={item}>
             <Card className="h-full border-none shadow-sm bg-secondary/30 hover:bg-secondary/50 transition-all hover:-translate-y-1 duration-300">
               <CardHeader>

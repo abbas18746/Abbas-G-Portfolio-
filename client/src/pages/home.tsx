@@ -4,8 +4,11 @@ import { Link } from "wouter";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import background from "@assets/generated_images/minimalist_abstract_white_and_light_gray_geometric_shapes.png";
+import { usePortfolio } from "@/hooks/use-portfolio";
 
 export default function Home() {
+  const { data } = usePortfolio();
+
   return (
     <div className="relative min-h-[calc(100vh-4rem)] flex items-center">
       {/* Background Image with Overlay */}
@@ -29,7 +32,7 @@ export default function Home() {
               Portfolio
             </span>
             <h1 className="text-5xl md:text-7xl font-display font-bold text-primary mb-6 leading-[1.1]">
-              Abbas Ghadiyali
+              {data.profile.name}
             </h1>
             
             <div className="flex flex-wrap gap-4">
