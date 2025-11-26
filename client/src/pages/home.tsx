@@ -32,7 +32,7 @@ export default function Home() {
               Abbas Ghadiyali
             </h1>
             <h2 className="text-xl md:text-2xl text-muted-foreground font-light mb-8 leading-relaxed">
-              Aspiring <span className="text-foreground font-medium">Business Analyst</span> & <span className="text-foreground font-medium">Accountant</span> based in Pune.
+              Business Administration Student exploring the intersection of <span className="text-foreground font-medium">Finance</span> and <span className="text-foreground font-medium">Data Analytics</span>.
             </h2>
             
             <div className="flex flex-wrap gap-4">
