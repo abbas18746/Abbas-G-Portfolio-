@@ -31,9 +31,6 @@ export default function Home() {
             <h1 className="text-5xl md:text-7xl font-display font-bold text-primary mb-6 leading-[1.1]">
               Abbas Ghadiyali
             </h1>
-            <h2 className="text-xl md:text-2xl text-muted-foreground font-light mb-8 leading-relaxed">
-              Business Administration Student exploring the intersection of <span className="text-foreground font-medium">Finance</span> and <span className="text-foreground font-medium">Data Analytics</span>.
-            </h2>
             
             <div className="flex flex-wrap gap-4">
               <Link 
