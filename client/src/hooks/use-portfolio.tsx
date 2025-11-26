@@ -1,13 +1,13 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 
 // Define types for our data
-interface Profile {
+export interface Profile {
   name: string;
   tagline: string;
   location: string;
 }
 
-interface ExperienceItem {
+export interface ExperienceItem {
   id: string;
   role: string;
   company: string;
@@ -15,29 +15,35 @@ interface ExperienceItem {
   description: string[];
 }
 
-interface ProjectItem {
+export interface ProjectItem {
   id: string;
   title: string;
   tech: string;
   description: string[];
 }
 
-interface SkillCategory {
+export interface EducationItem {
+  title: string;
+  school: string;
+  period: string;
+}
+
+export interface SkillCategory {
   title: string;
   skills: string[];
 }
 
-interface ContactLink {
+export interface ContactLink {
   type: 'email' | 'linkedin' | 'phone';
   value: string;
   label: string;
 }
 
-interface PortfolioData {
+export interface PortfolioData {
   profile: Profile;
   experience: ExperienceItem[];
   projects: ProjectItem[];
-  education: { title: string; school: string; period: string }[];
+  education: EducationItem[];
   skills: SkillCategory[];
   contact: ContactLink[];
 }
@@ -47,6 +53,8 @@ interface PortfolioContextType {
   updateProfile: (profile: Profile) => void;
   updateExperience: (experience: ExperienceItem[]) => void;
   updateProjects: (projects: ProjectItem[]) => void;
+  updateEducation: (education: EducationItem[]) => void;
+  updateSkills: (skills: SkillCategory[]) => void;
   resetToDefaults: () => void;
 }
 
@@ -140,12 +148,20 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     setData(prev => ({ ...prev, projects }));
   };
 
+  const updateEducation = (education: EducationItem[]) => {
+    setData(prev => ({ ...prev, education }));
+  };
+
+  const updateSkills = (skills: SkillCategory[]) => {
+    setData(prev => ({ ...prev, skills }));
+  };
+
   const resetToDefaults = () => {
     setData(defaultData);
   };
 
   return (
-    <PortfolioContext.Provider value={{ data, updateProfile, updateExperience, updateProjects, resetToDefaults }}>
+    <PortfolioContext.Provider value={{ data, updateProfile, updateExperience, updateProjects, updateEducation, updateSkills, resetToDefaults }}>
       {children}
     </PortfolioContext.Provider>
   );
