@@ -13,6 +13,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { href: "/experience", label: "Experience" },
     { href: "/skills", label: "Skills" },
     { href: "/contact", label: "Contact" },
+    { href: "/settings", label: "Settings" },
   ];
 
   return (

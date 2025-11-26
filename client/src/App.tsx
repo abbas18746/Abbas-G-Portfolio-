@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Experience from "@/pages/experience";
 import Skills from "@/pages/skills";
 import Contact from "@/pages/contact";
+import Settings from "@/pages/settings";
 
 function Router() {
   return (
@@ -17,6 +18,7 @@ function Router() {
         <Route path="/experience" component={Experience} />
         <Route path="/skills" component={Skills} />
         <Route path="/contact" component={Contact} />
+        <Route path="/settings" component={Settings} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
