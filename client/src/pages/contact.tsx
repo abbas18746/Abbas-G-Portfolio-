@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
-import { Mail, Linkedin, Phone, FileText, ExternalLink } from "lucide-react";
+import { Mail, Linkedin, Phone, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Contact() {
@@ -66,16 +66,6 @@ export default function Contact() {
         ))}
       </div>
 
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4 }}
-        className="text-center"
-      >
-        <Button size="lg" className="rounded-full" onClick={() => window.print()}>
-          <FileText className="mr-2 h-4 w-4" /> Download Resume
-        </Button>
-      </motion.div>
     </div>
   );
 }
