@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Building2, GraduationCap, Briefcase } from "lucide-react";
+import { Calendar, Building2, GraduationCap, Briefcase, ArrowRight } from "lucide-react";
 import { usePortfolio } from "@/hooks/use-portfolio";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 
 export default function Experience() {
   const { data } = usePortfolio();
@@ -119,6 +121,15 @@ export default function Experience() {
             ))}
           </div>
         </section>
+
+        <motion.div variants={item} className="flex justify-end pt-8">
+          <Link href="/skills">
+            <Button size="lg" className="group">
+              Next: Skills
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </Link>
+        </motion.div>
       </motion.div>
     </div>
   );

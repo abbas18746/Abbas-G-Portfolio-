@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePortfolio } from "@/hooks/use-portfolio";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 export default function Skills() {
   const { data } = usePortfolio();
@@ -58,6 +61,20 @@ export default function Skills() {
             </Card>
           </motion.div>
         ))}
+      </motion.div>
+
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5 }}
+        className="flex justify-end max-w-6xl mx-auto pt-12"
+      >
+        <Link href="/contact">
+          <Button size="lg" className="group">
+            Next: Contact
+            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Button>
+        </Link>
       </motion.div>
     </div>
   );
